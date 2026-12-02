@@ -1,5 +1,5 @@
 {
-	"name": "binary-version-reader",
+	"name": "@particle/binary-version-reader",
 	"version": "6.0.0-rc.2",
 	"license": "Apache-2.0",
 	"contributors": [
@@ -20,6 +20,9 @@
 	"exports": {
 		".": "./build/main.js",
 		"./limited": "./build/limited.js"
+	},
+	"publishConfig": {
+		"access": "public"
 	},
 	"scripts": {
 		"test": "npm run test:unit",

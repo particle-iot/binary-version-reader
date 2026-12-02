@@ -7,7 +7,7 @@ If you're building firmware on the Particle Platform, you might be curious to se
 ## Usage
 
 ```js
-const Reader = require('binary-version-reader').HalModuleParser;
+const Reader = require('@particle/binary-version-reader').HalModuleParser;
 const reader = new Reader();
 reader.parseFile('your_binary.bin', function (fileInfo, err) {
 	console.log(fileInfo);
@@ -17,7 +17,7 @@ reader.parseFile('your_binary.bin', function (fileInfo, err) {
 The package is written in TypeScript and ships its declarations. Types are exported by name:
 
 ```ts
-import { HalModuleParser, ModuleInfo, type FileInfo } from 'binary-version-reader';
+import { HalModuleParser, ModuleInfo, type FileInfo } from '@particle/binary-version-reader';
 
 const fileInfo: FileInfo = await new HalModuleParser().parseBuffer({ fileBuffer });
 if (fileInfo.prefixInfo.depModuleFunction === ModuleInfo.FunctionType.SYSTEM_PART) {
@@ -28,13 +28,13 @@ if (fileInfo.prefixInfo.depModuleFunction === ModuleInfo.FunctionType.SYSTEM_PAR
 You can also inspect a firmware binary from the command line without installing the package:
 
 ```
-npx binary-version-reader your_binary.bin
+npx @particle/binary-version-reader your_binary.bin
 ```
 
 The output is valid JSON, suitable for piping into other tools:
 
 ```
-npx binary-version-reader your_binary.bin | jq '.prefixInfo.moduleVersion'
+npx @particle/binary-version-reader your_binary.bin | jq '.prefixInfo.moduleVersion'
 ```
 
 ## Example output
@@ -83,7 +83,7 @@ can use the provided `firmwareTestHelper` instead of relying on fixtures
 in your application.
 
 ```
-const { firmwareTestHelper, ModuleInfo } = require('binary-version-reader');
+const { firmwareTestHelper, ModuleInfo } = require('@particle/binary-version-reader');
 const binary = firmwareTestHelper.createFirmwareBinary({ productId: 123, productVersion: 6, platformId: 10, deps: [ { func: ModuleInfo.FunctionType.SYSTEM_PART, index: 1, version: 1210 } ] });
 ```
 
