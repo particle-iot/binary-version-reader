@@ -2,7 +2,15 @@
 
 If you're building firmware on the Particle Platform, you might be curious to see the metadata stored in your firmware! This module will read any metadata stored in the various modules (bootloader, system, user), and help you understand any dependencies.
 
-[![CircleCI](https://circleci.com/gh/particle-iot/binary-version-reader/tree/master.svg?style=shield)](https://circleci.com/gh/particle-iot/binary-version-reader/tree/master)
+[![npm](https://img.shields.io/npm/v/@particle/binary-version-reader)](https://www.npmjs.com/package/@particle/binary-version-reader) [![CircleCI](https://circleci.com/gh/particle-iot/binary-version-reader/tree/master.svg?style=shield)](https://circleci.com/gh/particle-iot/binary-version-reader/tree/master)
+
+## Installation
+
+```
+npm install @particle/binary-version-reader
+```
+
+Since 6.0.0 the package is published as [`@particle/binary-version-reader`](https://www.npmjs.com/package/@particle/binary-version-reader). Versions up to 5.x are on npm under the old unscoped name, [`binary-version-reader`](https://www.npmjs.com/package/binary-version-reader).
 
 ## Usage
 
