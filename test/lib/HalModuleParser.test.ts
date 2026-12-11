@@ -1,4 +1,3 @@
-import assert from 'assert';
 /*
  *  Copyright 2015 Particle ( https://particle.io )
  *
@@ -61,9 +60,8 @@ describe('HalModuleParser', function () {
 		const filename = path.join(settings.binaries, '040_system-part1.bin');
 		const parser = new HalModuleParser();
 
-		const buffer = await parser._loadFile(filename);
-		const crcInfo = await parser._validateCRC(buffer);
-		assert(crcInfo);
+		const fileBuffer = await parser._loadFile(filename);
+		const { crc: crcInfo } = await parser.parseBuffer({ fileBuffer });
 		expect(crcInfo.ok).toBeTruthy();
 		expect(crcInfo.actualCrc).toBeTruthy();
 		expect(crcInfo.storedCrc).toEqual(crcInfo.actualCrc);

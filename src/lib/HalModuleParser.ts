@@ -99,19 +99,6 @@ export class HalModuleParser {
 	}
 
 	/**
-	 * calculates the CRC of the buffer, and compares it to the
-	 * stored CRC region of the file
-	 *
-	 * @returns `false` when the buffer is empty
-	 */
-	async _validateCRC(fileBuffer: Buffer): Promise<CrcInfo | false> {
-		if (!fileBuffer || fileBuffer.length === 0) {
-			return false;
-		}
-		return computeCrc(fileBuffer);
-	}
-
-	/**
 	 * Validates whether the module binary has a valid
 	 * module prefix at a certain offset.
 	 *
